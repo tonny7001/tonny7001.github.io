@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JMosquera · Programación y soporte técnico</title>
+<meta name="claude:search" content="Blog en español de Jorge Mosquera, programador Jr y técnico en soporte y mantenimiento de computadores. Tiene guías cortas para aprender programación básica (JavaScript, Git, errores) y mantenimiento de PCs (limpieza, lentitud, diagnóstico). Se filtra por tema y cada artículo se abre para leer. Incluye buscador y botón para copiar código. Marca JMosquera, diseño verde de placa y ámbar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f1;--surface:#fff;--ink:#14231c;--muted:#4f6258;--green:#0e5a44;--green-ink:#fff;--amber:#f0b429;--line:#cfd9d2;--code:#10211a;--code-ink:#d9f2e4;
+--h:"Bricolage Grotesque","Trebuchet MS",sans-serif;--b:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1612;--surface:#15221b;--ink:#e6efe9;--muted:#9db3a6;--green:#3fbf94;--green-ink:#07130e;--line:#27392f;--code:#08100c}}
+:root[data-theme="dark"]{--bg:#0d1612;--surface:#15221b;--ink:#e6efe9;--muted:#9db3a6;--green:#3fbf94;--green-ink:#07130e;--line:#27392f;--code:#08100c}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--b)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{font:800 1.15rem var(--h);letter-spacing:-.01em}
+.brand i{display:inline-block;width:12px;height:12px;background:var(--amber);border-radius:2px;margin-right:8px}
+nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--ink)}
+.hero{padding:34px 0 40px}
+.hero h1{font:800 clamp(2.2rem,6vw,4rem)/1.03 var(--h);letter-spacing:-.03em;margin:0 0 16px;max-width:15ch}
+.hero p{max-width:56ch;color:var(--muted);font-size:1.12rem;margin:0 0 26px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.pane{padding:22px;min-height:180px}
+.pane h2{font:700 1.4rem var(--h);margin:0 0 8px}
+.pane p{margin:0 0 14px;color:inherit;opacity:.88;font-size:1rem}
+.pane.code{background:var(--code);color:var(--code-ink);font-family:ui-monospace,Menlo,Consolas,monospace}
+.pane.code h2{font-family:var(--h)}
+.pane.code pre{margin:0 0 14px;font-size:.92rem;line-height:1.5;white-space:pre-wrap}
+.pane.hw{background:var(--green);color:var(--green-ink)}
+.pane.hw ul{margin:0 0 14px;padding-left:18px}
+.pane button{font:600 .95rem var(--b);padding:9px 16px;border-radius:4px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.pane button:hover{background:var(--amber);color:#14231c;border-color:var(--amber)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:48px 0 18px}
+.bar h2{font:800 1.8rem var(--h);letter-spacing:-.02em;margin:0 auto 0 0}
+.chip{font:600 .95rem var(--b);padding:8px 15px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{font:inherit;font-size:.95rem;padding:8px 14px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);min-width:190px}
+.dlg pre{position:relative;padding-top:38px}
+.copy{position:absolute;top:6px;right:6px;font:600 .8rem var(--b);padding:4px 10px;border:1px solid var(--code-ink);background:transparent;color:var(--code-ink);border-radius:3px;cursor:pointer}
+.next{margin-top:26px;display:block;width:100%;text-align:left;font:600 1rem var(--b);padding:14px 16px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+.next:hover{background:var(--amber);border-color:var(--amber);color:#14231c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--green);border-radius:4px;padding:20px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.card[data-t="hw"]{border-left-color:var(--amber)}
+.card:hover{border-color:var(--ink)}
+.card .tag{font-size:.85rem;color:var(--muted);font-weight:600}
+.card h3{font:700 1.2rem/1.25 var(--h);margin:0}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+.card .meta{margin-top:auto;font-size:.85rem;color:var(--muted)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:56px 0;padding:28px 0;border-top:2px solid var(--ink)}
+.about h2{font:800 1.8rem var(--h);margin:0;letter-spacing:-.02em}
+.about p{margin:0 0 12px}
+footer{padding:26px 0 40px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+dialog{width:min(720px,94vw);max-height:90vh;border:2px solid var(--ink);border-radius:6px;padding:0;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(5,12,9,.6)}
+.dlg{padding:26px 26px 30px}
+.dlg h2{font:800 clamp(1.5rem,4vw,2.1rem)/1.1 var(--h);letter-spacing:-.02em;margin:6px 0 14px}
+.dlg h3{font:700 1.15rem var(--h);margin:22px 0 6px}
+.dlg p,.dlg li{max-width:68ch}
+.dlg pre{background:var(--code);color:var(--code-ink);padding:14px;border-radius:4px;overflow-x:auto;font-size:.9rem;line-height:1.5}
+.dlg code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.dlg :not(pre)>code{background:var(--bg);padding:1px 6px;border-radius:3px;font-size:.9em}
+.dlg .tip{border-left:6px solid var(--amber);background:var(--bg);padding:10px 14px;margin:18px 0 0}
+.close{float:right;font:600 .95rem var(--b);padding:7px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+@media (max-width:720px){.split,.about{grid-template-columns:1fr}nav a:first-child{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><i></i>JMosquera</div><nav><a href="#articulos">Artículos</a><a href="#sobre-mi">Sobre mí</a><a href="https://github.com/tonny7001" rel="noopener">GitHub</a></nav></header>
+
+<section class="hero">
+<h1>Código y hardware, explicados sin vueltas.</h1>
+<p>Soy Jorge Mosquera: programo como Jr y reparo computadores como técnico. Aquí dejo lo que aprendo en las dos mesas de trabajo, en pasos cortos que puedes probar hoy.</p>
+<div class="split">
+<div class="pane code"><h2>Mesa de código</h2><pre>if (error) {
+  leerMensaje();
+}</pre><button data-go="code">Ver guías de programación</button></div>
+<div class="pane hw"><h2>Mesa de soporte</h2><ul><li>Limpieza segura</li><li>PC lento o que no enciende</li></ul><button data-go="hw">Ver guías de soporte</button></div>
+</div>
+</section>
+
+<section id="articulos">
+<div class="bar"><h2>Artículos</h2>
+<button class="chip" data-f="all" aria-pressed="true">Todos</button>
+<button class="chip" data-f="code" aria-pressed="false">Programación</button>
+<button class="chip" data-f="hw" aria-pressed="false">Soporte técnico</button>
+<input class="search" id="q" type="search" placeholder="Buscar artículo" aria-label="Buscar artículo"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="about" id="sobre-mi">
+<h2>Sobre mí</h2>
+<div><p>Me llamo Jorge Mosquera. Trabajo como técnico en soporte y mantenimiento de computadores y estoy creciendo como programador Jr.</p>
+<p>Este blog nació de una idea simple: cuando entiendes cómo funciona la máquina, escribir código mejora; y cuando sabes programar, diagnosticar fallas se vuelve más fácil. Escribo para quien está empezando.</p></div>
+</section>
+<footer>© 2026 JMosquera · Jorge Mosquera · <a href="https://github.com/tonny7001" rel="noopener">github.com/tonny7001</a>. Las guías son generales: antes de abrir un equipo, desconéctalo y revisa su garantía.</footer>
+</div>
+
+<dialog id="dlg"><div class="dlg" id="dbody"></div></dialog>
+
+<script>
+const A=[
+{id:1,t:"code",title:"Tu primer if, else y bucle en JavaScript",lead:"Las dos herramientas que más vas a usar: decidir y repetir.",min:4,body:`<p>Todo programa hace dos cosas todo el tiempo: <b>decidir</b> qué hacer y <b>repetir</b> tareas. Eso son los condicionales y los bucles.</p>
+<h3>Decidir con if / else</h3><pre><code>const edad = 17;
+if (edad &gt;= 18) {
+  console.log("Puedes entrar");
+} else {
+  console.log("Aún no");
+}</code></pre>
+<h3>Repetir con for</h3><pre><code>for (let i = 1; i &lt;= 3; i++) {
+  console.log("Vuelta " + i);
+}</code></pre>
+<p>Lee el <code>for</code> así: empieza en 1, repite mientras sea menor o igual a 3, y suma 1 en cada vuelta.</p>
+<div class="tip"><b>Práctica:</b> escribe un bucle que imprima los números pares del 2 al 20. Pista: suma de 2 en 2.</div>`},
+{id:2,t:"code",title:"Git en 5 comandos",lead:"Guarda versiones de tu código y vuelve atrás si algo se rompe.",min:5,body:`<p>Git es un historial de tu proyecto. Con cinco comandos ya puedes trabajar tranquilo.</p>
+<pre><code>git init              # crea el repositorio
+git status            # qué cambió
+git add .             # prepara los cambios
+git commit -m "Primera versión"
+git log --oneline     # ver el historial</code></pre>
+<h3>Buenas costumbres</h3><ul><li>Haz commits pequeños, uno por cada idea.</li><li>Escribe mensajes que expliquen qué hiciste: “Agrega validación del formulario”, no “cambios”.</li><li>Revisa con <code>git status</code> antes de cada commit.</li></ul>
+<div class="tip"><b>Siguiente paso:</b> crea una cuenta en GitHub y sube tu proyecto con <code>git push</code>. Será tu portafolio.</div>`},
+{id:3,t:"code",title:"Cómo leer un error sin entrar en pánico",lead:"El mensaje de error ya te dice dónde mirar.",min:4,body:`<p>Un error no es un regaño: es una pista. Casi siempre trae tres datos.</p>
+<pre><code>TypeError: Cannot read properties of undefined (reading 'nombre')
+    at mostrar (app.js:12:20)</code></pre>
+<ol><li><b>Tipo:</b> <code>TypeError</code>, intentaste usar algo de forma incorrecta.</li><li><b>Qué pasó:</b> leíste <code>nombre</code> de algo que es <code>undefined</code>.</li><li><b>Dónde:</b> archivo <code>app.js</code>, línea 12.</li></ol>
+<h3>Rutina de 4 pasos</h3><ul><li>Ve a la línea indicada.</li><li>Imprime la variable con <code>console.log</code> para ver qué contiene.</li><li>Pregúntate de dónde debía venir ese dato.</li><li>Si no lo resuelves, busca el mensaje exacto en internet.</li></ul>
+<div class="tip">Cuando pidas ayuda, comparte el mensaje completo y el código de esas líneas.</div>`},
+{id:4,t:"hw",title:"Mi PC va lenta: checklist de 7 pasos",lead:"Revisa esto antes de pensar en formatear.",min:5,body:`<p>La mayoría de las lentitudes tienen causas simples. Ve en este orden:</p>
+<ol><li><b>Reinicia</b> el equipo. Parece obvio y arregla más de lo que crees.</li><li><b>Espacio en disco:</b> deja libre al menos el 15 %.</li><li><b>Programas de inicio:</b> en el Administrador de tareas, pestaña Inicio, desactiva lo que no necesites.</li><li><b>Uso de recursos:</b> con Ctrl+Shift+Esc mira qué consume CPU, memoria o disco.</li><li><b>Actualizaciones</b> de Windows y controladores.</li><li><b>Antivirus:</b> haz un análisis completo.</li><li><b>Hardware:</b> con 4 GB de RAM o un disco mecánico, el salto grande es pasar a 8 GB y a un SSD.</li></ol>
+<div class="tip"><b>Dato útil:</b> cambiar un disco mecánico por un SSD es de las mejoras que más se nota en un equipo viejo. Haz copia de tus archivos antes.</div>`},
+{id:5,t:"hw",title:"Cómo limpiar un PC por dentro sin dañarlo",lead:"Polvo fuera, daños cero.",min:5,body:`<p>El polvo hace que el equipo se caliente y los ventiladores suenen fuerte. Una limpieza cada 6 meses ayuda mucho.</p>
+<h3>Antes de empezar</h3><ul><li>Apaga, desconecta el cable de corriente y espera unos minutos.</li><li>Toca una parte metálica del chasis para descargar la estática.</li><li>Trabaja en un lugar ventilado y con buena luz.</li></ul>
+<h3>Paso a paso</h3><ol><li>Abre la tapa lateral.</li><li>Sopla con aire comprimido en ráfagas cortas, sujetando el ventilador con un dedo para que no gire de más.</li><li>Pasa una brocha suave por disipadores y ranuras.</li><li>Limpia el exterior con un paño apenas húmedo.</li><li>Cierra y comprueba que todo enciende.</li></ol>
+<div class="tip"><b>Evita:</b> aspiradoras comunes (generan estática) y líquidos sobre componentes.</div>`},
+{id:6,t:"hw",title:"El PC no enciende: 5 revisiones antes de entrar en pánico",lead:"Muchas veces no es la tarjeta madre, es un cable.",min:4,body:`<p>Antes de pensar en lo peor, revisa de lo más simple a lo más complejo.</p>
+<ol><li><b>Energía:</b> prueba otro tomacorriente y comprueba que el interruptor de la fuente esté en “I”.</li><li><b>Cables:</b> el de corriente y el de 24 pines de la tarjeta madre bien conectados.</li><li><b>Desconecta periféricos:</b> deja solo teclado, monitor y lo básico.</li><li><b>Memoria RAM:</b> retírala y vuelve a insertarla hasta oír el clic.</li><li><b>Monitor:</b> verifica el cable de video y que esté en la entrada correcta.</li></ol>
+<h3>Si sigue sin encender</h3><p>Anota qué luces o pitidos hay. Ese dato es la base del diagnóstico, y con él un técnico encuentra la falla más rápido.</p>
+<div class="tip">Si hueles a quemado o ves hinchada una pieza, no lo enciendas más y llévalo a revisión.</div>`},
+{id:7,t:"code",title:"Variables y tipos de datos en JavaScript",lead:"Cajas con nombre donde guardas información.",min:4,body:`<p>Una variable es una caja con etiqueta. Guardas un dato y lo usas después por su nombre.</p>
+<pre><code>const nombre = "Jorge";   // texto (string)
+let edad = 25;            // número (number)
+const activo = true;      // verdadero o falso (boolean)
+const lenguajes = ["JS", "Python"]; // lista (array)</code></pre>
+<h3>const o let</h3><ul><li><code>const</code>: el valor no se reasigna. Úsalo por defecto.</li><li><code>let</code>: cuando el valor va a cambiar, como un contador.</li></ul>
+<h3>Un error común</h3><p>Comparar con <code>=</code> en vez de <code>===</code>. Un solo igual asigna; tres iguales comparan.</p>
+<div class="tip"><b>Práctica:</b> crea variables con tu nombre, tu ciudad y tu edad, y muéstralas en una frase con <code>console.log</code>.</div>`},
+{id:8,t:"hw",title:"Copias de seguridad: la regla 3-2-1",lead:"Protege tus archivos antes de que algo falle.",min:4,body:`<p>Los discos fallan, los equipos se pierden y los virus cifran archivos. La regla 3-2-1 te cubre de casi todo:</p>
+<ul><li><b>3</b> copias de tus datos (el original y dos más).</li><li><b>2</b> tipos de medio distintos, por ejemplo disco externo y la nube.</li><li><b>1</b> copia fuera de casa o de la oficina.</li></ul>
+<h3>Cómo empezar hoy</h3><ol><li>Elige las carpetas que no puedes perder: documentos, fotos, trabajos.</li><li>Cópialas a un disco externo.</li><li>Activa una copia automática en la nube.</li><li>Cada mes, abre una copia y comprueba que los archivos se leen bien.</li></ol>
+<div class="tip">Una copia que nunca has probado restaurar es una copia en la que no puedes confiar.</div>`}
+];
+const L={code:"Programación",hw:"Soporte técnico"};
+const g=document.getElementById("grid"),d=document.getElementById("dlg"),db=document.getElementById("dbody");
+let f="all",q="";
+function render(){g.innerHTML="";const R=A.filter(a=>(f==="all"||a.t===f)&&(a.title+" "+a.lead).toLowerCase().includes(q));if(!R.length)g.innerHTML='<p style="color:var(--muted)">No hay artículos con esa búsqueda. Prueba otra palabra.</p>';R.forEach(a=>{const b=document.createElement("button");b.className="card";b.dataset.t=a.t;
+b.innerHTML=`<span class="tag">${L[a.t]}</span><h3>${a.title}</h3><p>${a.lead}</p><span class="meta">${a.min} min de lectura</span>`;
+b.onclick=()=>open(a);g.appendChild(b)});
+document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===f))}
+function open(a){db.innerHTML=`<button class="close" id="cl">Cerrar</button><span class="tag" style="color:var(--muted);font-weight:600">${L[a.t]} · ${a.min} min</span><h2>${a.title}</h2><p>${a.lead}</p>${a.body}`;
+db.querySelectorAll("pre").forEach(p=>{const c=document.createElement("button");c.className="copy";c.textContent="Copiar";c.onclick=async()=>{try{await navigator.clipboard.writeText(p.querySelector("code").innerText);c.textContent="¡Copiado!"}catch(e){c.textContent="Selecciona y copia"}setTimeout(()=>c.textContent="Copiar",1800)};p.prepend(c)});
+const n=A[(A.indexOf(a)+1)%A.length];const nx=document.createElement("button");nx.className="next";nx.textContent="Siguiente: "+n.title;nx.onclick=()=>{open(n);d.scrollTop=0};db.appendChild(nx);
+d.showModal();document.getElementById("cl").onclick=()=>d.close()}
+d.addEventListener("click",e=>{if(e.target===d)d.close()});
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{f=c.dataset.f;render()});
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{f=b.dataset.go;render();document.getElementById("articulos").scrollIntoView()});
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+render();
+</script>
+</body>
+</html>
